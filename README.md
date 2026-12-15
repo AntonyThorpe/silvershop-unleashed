@@ -2,8 +2,8 @@
 Silvershop submodule that integrates with Unleashed Software Inventory Management
 
 [![CI](https://github.com/AntonyThorpe/silvershop-unleashed/actions/workflows/ci.yml/badge.svg)](https://github.com/AntonyThorpe/silvershop-unleashed/actions/workflows/ci.yml)
-[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/antonythorpe/silvershop-unleashed/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/antonythorpe/silvershop-unleashed/?branch=master)
-[![Latest Stable Version](https://poser.pugx.org/antonythorpe/silvershop-unleashed/v/stable)](https://packagist.org/packages/antonythorpe/silvershop-unleashed)
+![PHPStan Level 5](https://img.shields.io/badge/phpstan%20level-5%20of%209-greenishyellow?style=flat-square&logo=php)
+[![Latest Version](https://poser.pugx.org/antonythorpe/silvershop-unleashed/v/stable)](https://packagist.org/packages/antonythorpe/silvershop-unleashed)
 [![Total Downloads](https://poser.pugx.org/antonythorpe/silvershop-unleashed/downloads)](https://packagist.org/packages/antonythorpe/silvershop-unleashed)
 [![License](https://poser.pugx.org/antonythorpe/silvershop-unleashed/license)](https://packagist.org/packages/antonythorpe/silvershop-unleashed)
 ## Features

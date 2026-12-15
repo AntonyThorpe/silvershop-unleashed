@@ -9,8 +9,28 @@ on:
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   ci:
-    uses: silverstripe/gha-ci/.github/workflows/ci.yml@v1
+    uses: silverstripe/gha-ci/.github/workflows/ci.yml@v3
     with:
       composer_require_extra:
-        phpunit/phpunit:^9.5
-        php-http/discovery:^1.18.1
+        phpunit/phpunit:^11.3
+        silvershop/core:^6.3.0
+
+  phpstan:
+    name: PHPStan Static Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+      - name: Install Dependencies
+        run: |
+          composer config allow-plugins.silverstripe/vendor-plugin true
+          composer config allow-plugins.composer/installers true
+          composer require --dev cambis/silverstan --no-update
+          composer update --no-interaction --prefer-dist
+      - name: Run PHPStan
+        run: vendor/bin/phpstan analyse -c phpstan.neon --memory-limit 1G

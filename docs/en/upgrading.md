@@ -1,5 +1,14 @@
 # Upgrading
 
+## From 5 to 6
+If using the `OrderBulkLoader` add
+```php
+    'Currency' => [
+        'callback' => static fn($value, &$placeholder) => $value['CurrencyCode'],
+    ]
+```
+to your transform function.  See `UnleashedOrderTest.php`.
+
 ## From 3 to 4
 New namespaces to comply with [PSR-4](https://www.php-fig.org/psr/psr-4/).  For subclassing the Tasks classes change:
 * `AntonyThorpe\SilverShopUnleashed\UnleashedBuildTask` to `AntonyThorpe\SilverShopUnleashed\Task\UnleashedBuildTask`

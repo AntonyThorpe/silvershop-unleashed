@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AntonyThorpe\SilverShopUnleashed;
 
 use GuzzleHttp\Client;
@@ -123,7 +125,6 @@ class UnleashedAPI
             }
 
             return $response;
-
         } catch (ClientException $clientException) {
             if (static::config()->get('logfailedcalls')) {
                 $line_formatter = new LineFormatter(

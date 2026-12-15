@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AntonyThorpe\SilverShopUnleashed\Extension;
 
 use SilverStripe\Core\Extension;
@@ -8,11 +10,11 @@ use SilverStripe\Security\Member;
 use SilverStripe\ORM\FieldType\DBDatetime;
 use SilverShop\Extension\ShopConfigExtension;
 use SilverShop\Model\Address;
+use SilverShop\Model\AddressData;
 use SilverShop\Model\Order;
 use AntonyThorpe\SilverShopUnleashed\UnleashedAPI;
 use AntonyThorpe\SilverShopUnleashed\Defaults;
 use AntonyThorpe\SilverShopUnleashed\Utils;
-
 
 /**
  * @property ?string $OrderSentToUnleashed
@@ -82,8 +84,7 @@ class OrderExtension extends Extension
      */
     public function setBodyAddress(array $body, Order $order, string $type): array
     {
-        $countries = (array) ShopConfigExtension::config()->get('iso_3166_country_codes');
-
+        $countries = AddressData::singleton()->getCountries();
         if ($type === 'Postal') {
             $address = $order->BillingAddress();
             $body['Addresses'][] = [
@@ -186,7 +187,7 @@ class OrderExtension extends Extension
         // Sales Order Lines
         foreach ($order->Items()->getIterator() as $item) {
             // Definitions
-            $product = $item->Product();
+            $product = $item->Buyable();
             $line_number += 1;
             $sales_order_line = [
                 'DiscountRate' => 0,

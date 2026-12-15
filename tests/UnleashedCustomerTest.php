@@ -1,13 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AntonyThorpe\SilverShopUnleashed\Tests;
 
 use AntonyThorpe\SilverShopUnleashed\Defaults;
 use SilverShop\Model\Order;
-use SilverShop\Tests\ShopTest;
+use SilverShop\Tests\ShopTestBootstrap;
 use SilverStripe\Dev\SapphireTest;
 
-class UnleashedCustomerTest extends SapphireTest
+final class UnleashedCustomerTest extends SapphireTest
 {
     public Order $order;
 
@@ -21,7 +23,7 @@ class UnleashedCustomerTest extends SapphireTest
     {
         Defaults::config()->set('send_sales_orders_to_unleashed', false);
         parent::setUp();
-        ShopTest::setConfiguration(); //reset config
+        ShopTestBootstrap::setConfiguration(); //reset config
         $this->order = $this->objFromFixture(Order::class, "cart1");
     }
 
@@ -76,9 +78,8 @@ class UnleashedCustomerTest extends SapphireTest
     /**
      * JSON data for test
      * Unleashed Software API Documentation @link https://apidocs.unleashedsoftware.com/Products
-     * @var string
      */
-    protected $jsondata = '[
+    private string $jsondata = '[
         {
           "Pagination": {
             "NumberOfItems": 11,

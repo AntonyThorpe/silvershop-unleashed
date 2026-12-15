@@ -1,11 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AntonyThorpe\SilverShopUnleashed\Task;
 
-use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
 use SilverStripe\Dev\BuildTask;
-use SilverStripe\ORM\DatabaseAdmin;
 use SilverStripe\ORM\DB;
 
 /**
@@ -22,9 +22,7 @@ abstract class UnleashedBuildTask extends BuildTask
      */
     protected function log(string $text): void
     {
-        if (Controller::curr() instanceof DatabaseAdmin) {
-            DB::alteration_message($text, 'obsolete');
-        } elseif (Director::is_cli()) {
+        if (Director::is_cli()) {
             echo $text . "\n";
         } else {
             echo $text . "<br/>";

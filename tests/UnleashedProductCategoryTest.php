@@ -1,15 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AntonyThorpe\SilverShopUnleashed\Tests;
 
 use AntonyThorpe\SilverShopUnleashed\BulkLoader\ProductCategoryBulkLoader;
 use AntonyThorpe\SilverShopUnleashed\Defaults;
 use SilverShop\Page\ProductCategory;
-use SilverShop\Tests\ShopTest;
+use SilverShop\Tests\ShopTestBootstrap;
 use SilverStripe\Core\Convert;
 use SilverStripe\Dev\SapphireTest;
 
-class UnleashedProductCategoryTest extends SapphireTest
+final class UnleashedProductCategoryTest extends SapphireTest
 {
     protected static $fixture_file = [
         'vendor/silvershop/core/tests/php/Fixtures/ShopMembers.yml',
@@ -20,7 +22,7 @@ class UnleashedProductCategoryTest extends SapphireTest
     {
         Defaults::config()->set('send_sales_orders_to_unleashed', false);
         parent::setUp();
-        ShopTest::setConfiguration(); //reset config
+        ShopTestBootstrap::setConfiguration(); //reset config
 
         //publish some product categories and products
         $this->objFromFixture(ProductCategory::class, 'products')->copyVersionToStage('Stage', 'Live');
@@ -95,9 +97,8 @@ class UnleashedProductCategoryTest extends SapphireTest
     /**
      * JSON data for test
      * UnleashedProductCategoryTest.php @link https://apidocs.unleashedsoftware.com/Products
-     * @var string
      */
-    protected $jsondata = '[
+    private string $jsondata = '[
         {
           "Items": [
             {

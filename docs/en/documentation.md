@@ -12,8 +12,7 @@ To sync Products, subclass `AntonyThorpe\SilverShopUnleashed\Task\UnleashedUpdat
 
 Ditto for `AntonyThorpe\SilverShopUnleashed\Task\UnleashedUpdateProductCategoryTask` and `AntonyThorpe\SilverShopUnleashed\Task\UnleashedCompareProductCategories` for the Product Categories, and `AntonyThorpe\SilverShopUnleashed\Task\UnleashedUpdateOrderTask` for Orders.
 
-Configure the subclass' `title`, `description`, `email_subject` and `preview` settings in your subclass.  Set preview to `true` for a dry run without changing the dataobject (the report is still generated).
-
+Configure the subclass' `title`, `description`, `email_subject` and `preview` settings in your subclass.  Set `preview` to `true` for a dry run without changing the dataobject (the report is still generated).
 
 Note: the Product and Product Category Build Tasks only update the items that currently exist in SilverShop.  They do not automatically import new items (these need to be created manually).
 
@@ -28,4 +27,4 @@ Prerequisites:
     ![](UnleashedSellPriceTier.png)
 
 
-Once [configured](installationconfiguration.md), any new paid order in Silvershop will create a new Customer in Unleashed (if they don't already exist) and create an associated Sales Order.
+Once [configured](installationconfiguration.md), any new paid order in SilverShop will create a new Customer in Unleashed (if they don't already exist) and create an associated Sales Order.

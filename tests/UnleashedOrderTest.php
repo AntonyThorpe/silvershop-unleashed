@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AntonyThorpe\SilverShopUnleashed\Tests;
 
 use SilverShop\Shipping\ShippingFrameworkModifier;
@@ -11,11 +13,11 @@ use SilverShop\Model\Modifiers\Shipping\Simple;
 use SilverShop\Model\Modifiers\Tax\FlatTax;
 use SilverShop\Model\Order;
 use SilverShop\Page\Product;
-use SilverShop\Tests\ShopTest;
+use SilverShop\Tests\ShopTestBootstrap;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\SapphireTest;
 
-class UnleashedOrderTest extends SapphireTest
+final class UnleashedOrderTest extends SapphireTest
 {
     protected static $fixture_file = [
         'vendor/silvershop/core/tests/php/Fixtures/ShopMembers.yml',
@@ -32,7 +34,7 @@ class UnleashedOrderTest extends SapphireTest
         Defaults::config()->set('shipping_modifier_class_name', Simple::class);
         parent::setUp();
         ShoppingCart::singleton()->clear();
-        ShopTest::setConfiguration(); //reset config
+        ShopTestBootstrap::setConfiguration(); //reset config
         $this->logInWithPermission('ADMIN');
         Config::modify()
             ->set(Simple::class, 'default_charge', 8.95)
@@ -44,7 +46,7 @@ class UnleashedOrderTest extends SapphireTest
             ->merge(Order::class, 'modifiers', [Simple::class, FlatTax::class]);
     }
 
-    protected array $order_status_map = [
+    private array $order_status_map = [
         'Open' => 'Unpaid',
         'Parked' => 'Paid',
         'Backordered' => 'Processing',
@@ -68,9 +70,12 @@ class UnleashedOrderTest extends SapphireTest
         $orderBulkLoader->transforms = [
             'Status' => [
                 'callback' => fn($value, &$placeholder) =>
-                    // convert from Unleashed Sales Order status to Silvershop
+                    // convert from Unleashed Sales Order status to SilverShop
                     $this->order_status_map[$value]
-            ]
+            ],
+            'Currency' => [
+                'callback' => static fn($value, &$placeholder) => $value['CurrencyCode'],
+            ],
         ];
         $bulkLoaderResult = $orderBulkLoader->updateRecords($items);
 
@@ -217,6 +222,7 @@ class UnleashedOrderTest extends SapphireTest
         $shoppingCart->add($product);
 
         $order = $shoppingCart->current();
+        $this->assertInstanceOf(Order::class, $order);
         $order->calculate();
 
         $this->assertCount(
@@ -259,6 +265,7 @@ class UnleashedOrderTest extends SapphireTest
         $shoppingCart->add($product);
 
         $order = $shoppingCart->current();
+        $this->assertInstanceOf(Order::class, $order);
         $order->calculate();
 
         $body = $order->setBodyTaxCode(
@@ -298,6 +305,7 @@ class UnleashedOrderTest extends SapphireTest
         $shoppingCart->add($product);
 
         $order = $shoppingCart->current();
+        $this->assertInstanceOf(Order::class, $order);
         $total = $order->calculate();
 
         $body = $order->setBodyTaxCode(
@@ -333,7 +341,7 @@ class UnleashedOrderTest extends SapphireTest
 
     public function testTaxRounding2(): void
     {
-        ShopTest::setConfiguration(); //reset config
+        ShopTestBootstrap::setConfiguration(); //reset config
         $this->logInWithPermission('ADMIN');
         Config::modify()
             ->set(Simple::class, 'default_charge', 15.50)
@@ -352,6 +360,7 @@ class UnleashedOrderTest extends SapphireTest
         $shoppingCart->add($product);
 
         $order = $shoppingCart->current();
+        $this->assertInstanceOf(Order::class, $order);
         $total = $order->calculate();
 
         $body = $order->setBodyTaxCode(
@@ -406,9 +415,8 @@ class UnleashedOrderTest extends SapphireTest
     /**
      * JSON data for test
      * Unleashed Software API Documentation @link https://apidocs.unleashedsoftware.com/Products
-     * @var string
      */
-    protected $jsondata = '[
+    private string $jsondata = '[
         {
           "Pagination": {
             "NumberOfItems": 2,

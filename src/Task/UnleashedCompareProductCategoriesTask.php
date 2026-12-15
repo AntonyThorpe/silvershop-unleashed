@@ -1,11 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AntonyThorpe\SilverShopUnleashed\Task;
 
 use AntonyThorpe\Consumer\Utilities;
 use AntonyThorpe\SilverShopUnleashed\Task\UnleashedBuildTask;
 use AntonyThorpe\SilverShopUnleashed\UnleashedAPI;
 use SilverShop\Page\ProductCategory;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
 
 /**
  * Compare Silvershop Categories against Product Categories in Unleashed Inventory Management Software
@@ -13,11 +18,13 @@ use SilverShop\Page\ProductCategory;
  */
 abstract class UnleashedCompareProductCategoriesTask extends UnleashedBuildTask
 {
-    protected $title = "Unleashed: Product Categories comparison with Silvershop";
+    protected string $title = "Unleashed: Product Categories comparison with Silvershop";
 
-    protected $description = "Compare Product Categories with those in Unleashed";
+    protected static string $description = "Compare Product Categories with those in Unleashed";
 
-    public function run($request): void
+    protected string $email_subject = "Unleashed: Compare Product Categories";
+
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         // Definitions
         $silvershopProductCategoryTitle = ProductCategory::get()->column('Title');
@@ -103,5 +110,7 @@ abstract class UnleashedCompareProductCategoriesTask extends UnleashedBuildTask
             $this->log('Response contains no body');
             $this->log('Exit');
         }
+
+        return Command::SUCCESS;
     }
 }

@@ -1,27 +1,28 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AntonyThorpe\SilverShopUnleashed\Tests;
 
 use AntonyThorpe\SilverShopUnleashed\BulkLoader\ProductBulkLoader;
 use AntonyThorpe\SilverShopUnleashed\Defaults;
 use SilverShop\Page\Product;
 use SilverShop\Page\ProductCategory;
-use SilverShop\Tests\ShopTest;
+use SilverShop\Tests\ShopTestBootstrap;
 use SilverStripe\Dev\SapphireTest;
 
-class UnleashedBulkLoaderUpdateRecordsTest extends SapphireTest
+final class UnleashedBulkLoaderUpdateRecordsTest extends SapphireTest
 {
     protected static $fixture_file = [
         'vendor/silvershop/core/tests/php/Fixtures/ShopMembers.yml',
         'fixtures/models.yml'
     ];
 
-
     protected function setUp(): void
     {
         Defaults::config()->set('send_sales_orders_to_unleashed', false);
         parent::setUp();
-        ShopTest::setConfiguration(); //reset config
+        ShopTestBootstrap::setConfiguration(); //reset config
 
         $product = $this->objFromFixture(Product::class, 'mp3player');
         $socks = $this->objFromFixture(Product::class, 'socks');
@@ -104,9 +105,8 @@ class UnleashedBulkLoaderUpdateRecordsTest extends SapphireTest
     /**
      * JSON data for test
      * Unleashed Software API Documentation @link https://apidocs.unleashedsoftware.com/Products
-     * @var string
      */
-    protected $jsondata = '[
+    private string $jsondata = '[
       {
           "Pagination": {
               "NumberOfItems": 14,

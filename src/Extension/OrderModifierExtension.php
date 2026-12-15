@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AntonyThorpe\SilverShopUnleashed\Extension;
 
 use SilverShop\Model\Modifiers\OrderModifier;

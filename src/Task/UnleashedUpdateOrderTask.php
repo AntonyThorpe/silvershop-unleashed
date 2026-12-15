@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AntonyThorpe\SilverShopUnleashed\Task;
 
 use SilverShop\Model\Order;
@@ -11,17 +13,19 @@ use AntonyThorpe\SilverShopUnleashed\UnleashedAPI;
 use SilverShop\Extension\ShopConfigExtension;
 use SilverStripe\Control\Email\Email;
 use SilverStripe\Dev\Debug;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
-
 
 /**
  * Update Order with fresh data from Unleashed's Sales Orders
  */
 abstract class UnleashedUpdateOrderTask extends UnleashedBuildTask
 {
-    protected $title = "Unleashed: Update Orders";
+    protected string $title = "Unleashed: Update Orders";
 
-    protected $description = "Update Orders in Silvershop with with data received from Unleashed.  Will update the OrderStatus of the Silvershop items.";
+    protected static string $description = "Update Orders in Silvershop with with data received from Unleashed.  Will update the OrderStatus of the Silvershop items.";
 
     protected string $email_subject = "API Unleashed Software - Update Order Results";
 
@@ -42,7 +46,7 @@ abstract class UnleashedUpdateOrderTask extends UnleashedBuildTask
         'Deleted' => 'MemberCancelled'
     ];
 
-    public function run($request): void
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         // Definitions
         $default_source_id = Defaults::config()->get('source_id');
@@ -51,7 +55,7 @@ abstract class UnleashedUpdateOrderTask extends UnleashedBuildTask
 
         if ($consumer) {
             $query['modifiedSince'] = substr(
-                $consumer->dbObject('ExternalLastEdited')->format('Y-m-d\TH:i:s.u'),
+                (string) $consumer->dbObject('ExternalLastEdited')->format('Y-m-d\TH:i:s.u'),
                 0,
                 23
             );
@@ -74,7 +78,7 @@ abstract class UnleashedUpdateOrderTask extends UnleashedBuildTask
             $numberofpages = intval($pagination['NumberOfPages']);
 
             if ($numberofpages > 1) {
-                for ($i = 2; $i <= $numberofpages; $i++) {
+                for ($i = 2; $i <= $numberofpages; ++$i) {
                     $response = UnleashedAPI::sendCall(
                         'GET',
                         'https://api.unleashedsoftware.com/SalesOrders/' . $i,
@@ -94,7 +98,10 @@ abstract class UnleashedUpdateOrderTask extends UnleashedBuildTask
                     'callback' => fn($value) =>
                         // convert from Unleashed Sales Order status to Silvershop
                         $this->order_status_map[$value]
-                ]
+                ],
+                'Currency' => [
+                    'callback' => static fn($value, &$placeholder) => $value['CurrencyCode'],
+                ],
             ];
             $results = $loader->updateRecords($apidata, $this->preview);
 
@@ -140,5 +147,7 @@ abstract class UnleashedUpdateOrderTask extends UnleashedBuildTask
                 $consumer->write();
             }
         }
+
+        return Command::SUCCESS;
     }
 }

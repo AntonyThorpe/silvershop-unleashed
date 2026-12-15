@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AntonyThorpe\SilverShopUnleashed\Task;
 
 use AntonyThorpe\Consumer\Utilities;
@@ -11,6 +13,9 @@ use SilverShop\Page\ProductCategory;
 use SilverStripe\Control\Email\Email;
 use SilverStripe\Core\Convert;
 use SilverStripe\Dev\Debug;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 /**
@@ -18,13 +23,13 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
  */
 abstract class UnleashedUpdateProductCategoryTask extends UnleashedBuildTask
 {
-    protected $title = "Unleashed: Update Product Categories";
+    protected string $title = "Unleashed: Update Product Categories";
 
-    protected $description = "Update Product Categories in Silvershop with with Product Group data from Unleashed.  Will not automatically bring over new items but will update Title and record the Guid.";
+    protected static string $description = "Update Product Categories in Silvershop with with Product Group data from Unleashed.  Will not automatically bring over new items but will update Title and record the Guid.";
 
     protected string $email_subject = "API Unleashed Software - Update Product Categories Results";
 
-    public function run($request): void
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
         // Definitions
         $silvershopDataListMustBeUnique = ProductCategory::get()->column('Title');
@@ -126,5 +131,7 @@ abstract class UnleashedUpdateProductCategoryTask extends UnleashedBuildTask
                 }
             }
         }
+
+        return Command::SUCCESS;
     }
 }

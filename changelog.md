@@ -1,5 +1,7 @@
 # Change Log of Silvershop Unleashed
 
+* 6.0.0. Upgrade to SilverShop 6
+
 * 5.0.0 Upgrade to PHP 8.1
 Breaking changes.  Changed namespace `AntonyThorpe\SilvershopUnleashed` to `AntonyThorpe\SilverShopUnleashed`.  Minimum PHP version 8.1.
 
