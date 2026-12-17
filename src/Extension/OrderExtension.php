@@ -295,7 +295,7 @@ class OrderExtension extends Extension
                 $body['TaxTotal'] = $tax_total;
                 $body['SubTotal'] = $sub_total;
 
-                $rounding = round(floatval($order->Total() - $tax_total - $sub_total), $rounding_precision);
+                $rounding = round(floatval($order->GrandTotal() - $tax_total - $sub_total), $rounding_precision);
                 // if there is some rounding, adjust the Tax on the first sales order line
                 // and adjust the Tax Total by the same amount
                 if (!empty($rounding)) {
@@ -304,7 +304,7 @@ class OrderExtension extends Extension
                 }
             }
         } else {
-            $body['SubTotal'] = round(floatval($order->Total()), $rounding_precision);
+            $body['SubTotal'] = round(floatval($order->GrandTotal()), $rounding_precision);
         }
 
         return $body;
@@ -344,7 +344,7 @@ class OrderExtension extends Extension
                 'SellPriceTier' => ShopConfigExtension::current()->CustomerGroup()->Title,
                 'Taxable' => false,
                 'Tax'  => [],
-                'Total' => round(floatval($order->Total()), $config->get('rounding_precision')),
+                'Total' => round(floatval($order->GrandTotal()), $config->get('rounding_precision')),
             ];
 
             $body = $this->setBodyAddress($body, $order, 'Postal');

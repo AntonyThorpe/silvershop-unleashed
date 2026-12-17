@@ -182,7 +182,7 @@ final class UnleashedOrderTest extends SapphireTest
     {
         $order = $this->objFromFixture(Order::class, "paid1");
         OrderProcessor::create($order)->placeOrder();
-        $this->assertEquals(408, $order->Total(), "check totals");
+        $this->assertEquals(408, $order->GrandTotal(), "check totals");
         $body = $order->setBodySalesOrderLines(
             [
                 'Tax' => [
