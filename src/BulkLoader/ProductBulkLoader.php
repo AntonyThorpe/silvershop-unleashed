@@ -17,7 +17,7 @@ class ProductBulkLoader extends BulkLoader
     /**
      * Specify a colsure to be run on every imported record.
      */
-    public $recordCallback = 'setOtherProperties';
+    public string $recordCallback = 'setOtherProperties';
 
     /**
      * Column Map
