@@ -115,8 +115,11 @@ abstract class UnleashedUpdateOrderTask extends UnleashedBuildTask
             if ($results->Count() && $this->email_subject && !$this->preview && Email::config()->get('admin_email')) {
                 $data = $results->getData();
                 $email = Email::create(
-                    ShopConfigExtension::config()->get('email_from') ?: Email::config()->get('admin_email'),
-                    Email::config()->get('admin_email'),
+                    UnleashedAPI::config()->get('email_from')
+                        ?: ShopConfigExtension::config()->get('email_from')
+                        ?: Email::config()->get('admin_email'),
+                    UnleashedAPI::config()->get('email_to')
+                        ?: Email::config()->get('admin_email'),
                     $this->email_subject,
                     Debug::text($data)
                 );

@@ -112,9 +112,13 @@ abstract class UnleashedUpdateProductCategoryTask extends UnleashedBuildTask
         if ($count && $this->email_subject && !$this->preview && Email::config()->get('admin_email')) {
             $data = $bulkLoaderResult->getData();
             $data->merge($results->getData());
+
             $email = Email::create(
-                ShopConfigExtension::config()->get('email_from') ?: Email::config()->get('admin_email'),
-                Email::config()->get('admin_email'),
+                UnleashedAPI::config()->get('email_from')
+                    ?: ShopConfigExtension::config()->get('email_from')
+                    ?: Email::config()->get('admin_email'),
+                UnleashedAPI::config()->get('email_to')
+                    ?: Email::config()->get('admin_email'),
                 $this->email_subject,
                 Debug::text($data)
             );

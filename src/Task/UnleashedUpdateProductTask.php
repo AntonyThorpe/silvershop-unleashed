@@ -178,8 +178,11 @@ abstract class UnleashedUpdateProductTask extends UnleashedBuildTask
         if ($bulkLoaderResult->Count() && !$this->preview && Email::config()->get('admin_email') && $this->email_subject) {
             // send email
             $email = Email::create(
-                ShopConfigExtension::config()->get('email_from') ?: Email::config()->get('admin_email'),
-                Email::config()->get('admin_email'),
+                UnleashedAPI::config()->get('email_from')
+                    ?: ShopConfigExtension::config()->get('email_from')
+                    ?: Email::config()->get('admin_email'),
+                UnleashedAPI::config()->get('email_to')
+                    ?: Email::config()->get('admin_email'),
                 $this->email_subject,
                 Debug::text($bulkLoaderResult->getData())
             );
